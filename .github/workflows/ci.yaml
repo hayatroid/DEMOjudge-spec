@@ -1,0 +1,11 @@
+name: CI
+
+on: [push]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: curl -fsSLO https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+      - run: java -cp tla2tools.jar tlc2.TLC -workers auto -config DEMOjudge.cfg DEMOjudge.tla
